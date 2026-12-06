@@ -583,10 +583,9 @@ public final class KokoroPhonemizer {
                 var maxId = 0
                 var maxVal: Float = -.infinity
                 if logits.dataType == .float16 {
-                    let lPtr = logits.dataPointer.assumingMemoryBound(to: Float16.self)
-                    for v in 0..<vocabSize {
-                        let val = Float(lPtr[lastOffset + v])
-                        if val > maxVal { maxVal = val; maxId = v }
+                    let stepLogits = logits.float16Values(offset: lastOffset, count: vocabSize)
+                    for (v, val) in stepLogits.enumerated() where val > maxVal {
+                        maxVal = val; maxId = v
                     }
                 } else {
                     let lPtr = logits.dataPointer.assumingMemoryBound(to: Float.self)

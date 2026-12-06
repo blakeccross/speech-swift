@@ -227,8 +227,7 @@ public final class KokoroTTSModel {
 
         var audio = [Float](repeating: 0, count: validSamples)
         if result.audio.dataType == .float16 {
-            let ptr = result.audio.dataPointer.bindMemory(to: Float16.self, capacity: validSamples)
-            for i in 0..<validSamples { audio[i] = Float(ptr[i]) }
+            audio = result.audio.float16Values(count: validSamples)
         } else {
             let ptr = result.audio.dataPointer.bindMemory(to: Float.self, capacity: validSamples)
             for i in 0..<validSamples { audio[i] = ptr[i] }
